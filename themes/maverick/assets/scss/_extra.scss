@@ -11,6 +11,12 @@ $event-accent-bg: #fdf3e0;
         border-bottom: 2px solid $event-accent;
     }
 
+    // The row above an ongoing event would otherwise draw its dotted border
+    // directly on top of the highlighted background.
+    &:has(+ .event-entry--ongoing) {
+        border-bottom-color: transparent;
+    }
+
     &--ongoing {
         // Bleed the background into the gutter without shifting the row content,
         // so the entry stays aligned with the others.
@@ -19,7 +25,6 @@ $event-accent-bg: #fdf3e0;
         padding-left: 1rem;
         padding-right: 1rem;
         background: $event-accent-bg;
-        border-radius: 4px;
         border-bottom-color: transparent;
         // Accent bar as an inset shadow so it adds no layout width and does not
         // collide with the row's bottom border.
