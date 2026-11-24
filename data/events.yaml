@@ -174,3 +174,10 @@
   talk: "What Comes After Git?"
   location: Lugano, Switzerland
   country: CH
+
+- date: 2027-03-01 - 2027-03-05
+  event: BASTA! Frankfurt
+  url: https://basta.net/frankfurt/
+  talk: "What Comes After Git? / CRAcking Compliance - The EU Cyber Resilience Act"
+  location: Frankfurt, Germany
+  country: DE
