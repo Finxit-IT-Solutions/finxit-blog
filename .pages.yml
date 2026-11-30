@@ -1,0 +1,104 @@
+media:
+  input: static/assets/posts
+  output: /assets/posts
+
+settings:
+  content:
+    # Keep frontmatter keys that are not listed below when saving.
+    merge: true
+
+content:
+  - name: posts
+    label: Blog Posts
+    type: collection
+    path: content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+      # A string, not a date field: posts use both plain dates and timestamps.
+      - name: date
+        label: Date
+        type: string
+        description: "YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss+01:00"
+        pattern: '^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2}))?$'
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: events
+    label: Events
+    type: file
+    path: data/events.yaml
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: string
+        required: true
+        description: "One day: 2027-02-19. Several days: 2027-03-01 - 2027-03-05"
+        pattern: '^\d{4}-\d{2}-\d{2}( - \d{4}-\d{2}-\d{2})?$'
+      - name: event
+        label: Event
+        type: string
+      - name: url
+        label: Event URL
+        type: string
+      - name: talk
+        label: Talk
+        type: string
+        description: "Separate several talks with /"
+      - name: location
+        label: Location
+        type: string
+        description: "City, Country"
+      - name: country
+        label: Country code
+        type: string
+        required: true
+        description: "Two uppercase letters, e.g. AT"
+        pattern: '^[A-Z]{2}$'
+      - name: recording
+        label: Recording URL
+        type: string
+      - name: discount
+        label: Discount code
+        type: string
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      # No frontmatter and contains HTML and shortcodes, so edit it as raw text.
+      - name: home
+        label: Home page
+        type: file
+        path: content/_index.md
+        format: raw
+
+      - name: events-page
+        label: Events page
+        type: file
+        path: content/events/_index.md
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: slug
+            label: Slug
+            type: string
+          - name: body
+            label: Body
+            type: rich-text
+            options:
+              preserve: [hugo-shortcodes]
