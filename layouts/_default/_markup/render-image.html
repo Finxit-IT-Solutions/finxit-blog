@@ -1,0 +1,51 @@
+{{- $src := .Destination | safeURL -}}
+{{- $srcset := slice -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- if strings.HasPrefix .Destination "/assets/" -}}
+  {{- $path := strings.TrimPrefix "/assets/" .Destination | urls.PathUnescape -}}
+  {{- $img := resources.Get $path -}}
+  {{- if not $img -}}
+    {{- errorf "image %q not found in assets (%s)" .Destination .Page.Path -}}
+  {{- else if in (slice "png" "jpeg" "webp") $img.MediaType.SubType -}}
+    {{- if eq $img.MediaType.SubType "jpeg" -}}
+      {{- /* Processing drops EXIF, so bake the rotation of phone photos in first. */ -}}
+      {{- $img = $img.Filter images.AutoOrient -}}
+    {{- end -}}
+    {{- /* Text column is ~700px wide: small phones, 1x, 2x. Never upscale. */ -}}
+    {{- $widths := slice -}}
+    {{- range slice 480 720 1440 -}}
+      {{- if lt . $img.Width -}}{{- $widths = $widths | append . -}}{{- end -}}
+    {{- end -}}
+    {{- if lt $img.Width 1440 -}}{{- $widths = $widths | append $img.Width -}}{{- end -}}
+    {{- range $widths -}}
+      {{- $variant := $img.Resize (printf "%dx webp q85 picture" .) -}}
+      {{- if eq $img.MediaType.SubType "png" -}}
+        {{- /* UI screenshots are often far smaller (and sharper) lossless. Only the winner is published. */ -}}
+        {{- $lossless := $img.Resize (printf "%dx webp lossless" .) -}}
+        {{- if le (len $lossless.Content) (len $variant.Content) -}}{{- $variant = $lossless -}}{{- end -}}
+      {{- end -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink .) -}}
+      {{- $src = $variant.RelPermalink -}}
+      {{- $width = $variant.Width -}}
+      {{- $height = $variant.Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<img
+  src="{{ $src }}"
+  {{- with $srcset }}
+  srcset="{{ delimit . ", " }}"
+  sizes="(min-width: 45rem) 44rem, 100vw"
+  width="{{ $width }}"
+  height="{{ $height }}"
+  {{- end }}
+  alt="{{ .PlainText }}"
+  {{- with .Title }}
+  title="{{ . }}"
+  {{- end }}
+  loading="lazy"
+  decoding="async"
+  class="full-width"
+/>
+{{- /* chomp */ -}}

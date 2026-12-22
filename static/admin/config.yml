@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 backend:
   name: github
   repo: Finxit-IT-Solutions/finxit-blog
@@ -5,8 +6,31 @@ backend:
   base_url: https://sveltia-cms-auth.office-f07.workers.dev
 
 site_url: https://blog.finxit.at
-media_folder: static/assets # use static folder, till I figured out the asset pipeline
-public_folder: /assets
+# Resized and converted at build time by layouts/_default/_markup/render-image.html
+media_folder: /assets/posts
+public_folder: /assets/posts
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        # Only caps what lands in git, Hugo creates the final sizes.
+        # PNGs stay untouched: screenshots compress best from a lossless source.
+        jpeg: &photo
+          format: webp
+          quality: 90
+          width: 2048
+          height: 2048
+        heic: *photo
+        avif: *photo
+        webp: *photo
+        svg:
+          optimize: true
+
+slug:
+  clean_accents: true
+  timezone: local
 
 collections:
   - name: blog
@@ -30,7 +54,9 @@ collections:
         format: YYYY-MM-DDTHH:mm:ssZ
       - label: Body
         name: body
-        widget: markdown
+        widget: richtext
+        # Captions are saved as raw HTML, which would bypass the image pipeline.
+        captioned_images: false
       - label: Draft
         name: draft
         widget: boolean

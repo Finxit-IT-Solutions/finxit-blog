@@ -11,6 +11,15 @@ theme = 'maverick'
   source = 'assets'
   target = 'assets'
 
+# Also publish the originals: CMS previews, raw HTML and old links use /assets/posts/*
+[[module.mounts]]
+  source = 'assets/posts'
+  target = 'static/assets/posts'
+
+[[module.mounts]]
+  source = 'static'
+  target = 'static'
+
 [[module.mounts]]
   source = 'node_modules/.pnpm/flag-icons@7.5.0/node_modules/flag-icons/'
   target = 'assets/flag-icons'

@@ -1,5 +1,5 @@
 media:
-  input: static/assets/posts
+  input: assets/posts
   output: /assets/posts
 
 settings:
