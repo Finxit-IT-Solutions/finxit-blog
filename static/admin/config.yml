@@ -61,3 +61,62 @@ collections:
         name: draft
         widget: boolean
         default: true
+
+  - name: data
+    label: Data
+    files:
+      - name: events
+        label: Events
+        file: data/events.yaml
+        fields:
+          - label: Events
+            label_singular: Event
+            name: events
+            widget: list
+            root: true # the file is a plain list, without an "events" key
+            collapsed: true
+            summary: "{{fields.date}}: {{fields.event}}"
+            fields:
+              # A string, not a datetime: it can hold a range, see layouts/partials/event-dates.html
+              - label: Date
+                name: date
+                widget: string
+                hint: "One day: 2027-02-19. Several days: 2027-03-01 - 2027-03-05"
+                pattern:
+                  - '^\d{4}-\d{2}-\d{2}( - \d{4}-\d{2}-\d{2})?$'
+                  - Use YYYY-MM-DD or YYYY-MM-DD - YYYY-MM-DD
+              - label: Event
+                name: event
+                widget: string
+              - label: Event URL
+                name: url
+                widget: string
+                type: url
+                required: false
+              - label: Talk
+                name: talk
+                widget: string
+                required: false
+                hint: Separate several talks with /
+              - label: Location
+                name: location
+                widget: string
+                hint: City, Country
+              - label: Country code
+                name: country
+                widget: string
+                hint: Two uppercase letters, e.g. AT
+                pattern: ['^[A-Z]{2}$', Use two uppercase letters]
+              - label: Recording URL
+                name: recording
+                widget: string
+                type: url
+                required: false
+              - label: Discount code
+                name: discount
+                widget: string
+                required: false
+
+# Leave empty optional fields out of the files
+output:
+  omit_empty_optional_fields: true
