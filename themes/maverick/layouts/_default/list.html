@@ -8,6 +8,7 @@
     {{ partial "header.html" . }}
     <section>
       {{ .Content }}
+      {{ if eq .Path "/posts" }}{{ partial "search.html" . }}{{ end }}
       <ul reversed class="list">
         {{ range .Pages }}
           <li>

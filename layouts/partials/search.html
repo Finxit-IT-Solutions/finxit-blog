@@ -1,0 +1,55 @@
+{{ with site.SearchClient }}
+{{ $client := . | minify | fingerprint }}
+{{/* Hidden until the script runs: without JS the input would do nothing. */}}
+<search class="search" data-search-client="{{ $client.RelPermalink }}" hidden>
+  <input type="search" placeholder="Search" aria-label="Search" aria-controls="search-results" autocomplete="off">
+  <div id="search-results">
+    <p class="meta" role="status"></p>
+    <ul></ul>
+  </div>
+</search>
+<script type="module">
+  const root = document.querySelector("[data-search-client]");
+  const input = root.querySelector("input");
+  const status = root.querySelector("[role=status]");
+  const list = root.querySelector("ul");
+  let client, timer, seq = 0;
+
+  const show = (message, results = []) => {
+    status.textContent = message;
+    list.replaceChildren(...results.map((r) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const snippet = document.createElement("div");
+      link.href = r.url;
+      link.textContent = r.title;
+      snippet.className = "meta";
+      snippet.textContent = r.snippet;
+      item.append(link, snippet);
+      return item;
+    }));
+  };
+
+  const run = async () => {
+    const current = ++seq; // drop responses that arrive after a newer query
+    const query = input.value.trim();
+    if (query.length < 2) return show("");
+    try {
+      // The client and index are only downloaded on the first search.
+      client ??= (await import(root.dataset.searchClient)).createSearch();
+      const { total, results } = await client.search(query, { limit: 10 });
+      if (current === seq) show(total ? `${total} result${total === 1 ? "" : "s"}` : "No results", results);
+    } catch (err) {
+      client = undefined; // the client caches a failed index download; start fresh next time
+      console.error(err);
+      if (current === seq) show("Search is currently unavailable.");
+    }
+  };
+
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(run, 150);
+  });
+  root.hidden = false;
+</script>
+{{ end }}

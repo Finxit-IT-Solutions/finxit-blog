@@ -1,6 +1,35 @@
 $event-accent: #d4a85a;
 $event-accent-bg: #fdf3e0;
 
+.search {
+    margin: 1rem 0;
+
+    input {
+        width: 100%;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #777;
+        border-radius: 999px;
+        background: none;
+        color: inherit;
+        font: inherit;
+    }
+
+    p {
+        margin: 0.5rem 0;
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        padding: 0.5rem 0;
+        border-bottom: 1px dotted #ccc;
+    }
+}
+
 .event-entry {
     display: flex;
     gap: 1.5rem;

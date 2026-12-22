@@ -63,6 +63,12 @@ theme = 'maverick'
   [markup.highlight]
     style = 'nord'
 
+[search]
+  enable = true
+  [[search.includes]]
+    kind = 'page'
+    path = '/posts/**'
+
 [taxonomies]
   tag = "tags"
 
