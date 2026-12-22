@@ -6,9 +6,6 @@ theme = 'maverick'
 [permalinks]
   pages = "/:slug"
 
-[module]
-  [module.imports]
-    path = "github.com/privatemaker/headless-cms"
 
 [[module.mounts]]
   source = 'assets'
@@ -33,54 +30,6 @@ theme = 'maverick'
     # Aspect ratio must be 4:3
     width = 16
     height = 12
-
-  [params.headless_cms]
-    engine = "sveltia"
-    site_url = "https://blog.finxit.at"
-    media_folder = "static/assets/" # use static folder, till I figured out the asset pipeline
-
-    [params.headless_cms.backend]
-      name = "github"
-      repo = "Finxit-IT-Solutions/finxit-blog"
-      branch = "main"
-      base_url = "https://sveltia-cms-auth.office-f07.workers.dev"
-
-    [params.headless_cms.collections.blog]
-      name = "blog"
-      label = "Blog Post"
-      create = true
-      folder = "content/posts"
-      slug = "{{year}}-{{month}}-{{day}}-{{slug}}"
-
-      [params.headless_cms.collections.blog.sortable_fields]
-        fields = ["title", "date"]
-
-        [params.headless_cms.collections.blog.sortable_fields.default]
-          field = "date"
-          direction = "descending"
-
-      [[params.headless_cms.collections.blog.fields]]
-        label = "Title"
-        name = "title"
-        widget = "string"
-
-      [[params.headless_cms.collections.blog.fields]]
-        label = "Date"
-        name = "date"
-        widget = "datetime"
-        default = "{{now}}"
-        format = "YYYY-MM-DDTHH:mm:ssZ"
-
-      [[params.headless_cms.collections.blog.fields]]
-        label = "Body"
-        name = "body"
-        widget = "markdown"
-
-      [[params.headless_cms.collections.blog.fields]]
-        label = "Draft"
-        name = "draft"
-        widget = "boolean"
-        default = true
 
 [menu]
   [[menu.main]]
@@ -109,7 +58,7 @@ theme = 'maverick'
   tag = "tags"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON", "HeadlessCMSConfig"]
+  home = ["HTML", "RSS", "JSON"]
   section = ["HTML"]
 
 [outputFormats.RSS]

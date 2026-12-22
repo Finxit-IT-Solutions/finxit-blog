@@ -1,0 +1,37 @@
+backend:
+  name: github
+  repo: Finxit-IT-Solutions/finxit-blog
+  branch: main
+  base_url: https://sveltia-cms-auth.office-f07.workers.dev
+
+site_url: https://blog.finxit.at
+media_folder: static/assets # use static folder, till I figured out the asset pipeline
+public_folder: /assets
+
+collections:
+  - name: blog
+    label: Blog Post
+    create: true
+    folder: content/posts
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields:
+      fields: [title, date]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Date
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        format: YYYY-MM-DDTHH:mm:ssZ
+      - label: Body
+        name: body
+        widget: markdown
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: true
