@@ -17,3 +17,4 @@ hugo.linux
 
 # NPM and friends
 /node_modules/
+/tools/*/node_modules/
