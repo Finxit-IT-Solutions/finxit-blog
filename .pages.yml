@@ -58,6 +58,10 @@ content:
         label: Talk
         type: string
         description: "Separate several talks with /"
+      - name: attending
+        label: Attending only
+        type: boolean
+        description: "Visiting as a participant, without a talk"
       - name: location
         label: Location
         type: string

@@ -66,6 +66,20 @@
   location: Ilanz, Switzerland
   country: CH
 
+- date: 2026-02-03 - 2026-02-04
+  event: Swetugg
+  url: https://www.swetugg.se/stockholm/2026
+  attending: true
+  location: Stockholm, Sweden
+  country: SE
+
+- date: 2026-05-21
+  event: CodeCrafts
+  url: https://code-crafts.com/
+  attending: true
+  location: Vienna, Austria
+  country: AT
+
 - date: 2026-06-17 - 2026-06-19
   event: Devoxx Poland
   url: https://devoxx.pl/
@@ -160,6 +174,13 @@
   talk: "What Comes After Git?"
   location: Vilnius, Lithuania
   country: LT
+
+- date: 2026-12-27 - 2026-12-30
+  event: 40C3
+  url: https://events.ccc.de/congress/2026/
+  attending: true
+  location: Hamburg, Germany
+  country: DE
 
 - date: 2027-01-25 - 2027-01-29
   event: NDC London

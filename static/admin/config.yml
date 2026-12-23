@@ -98,6 +98,11 @@ collections:
                 widget: string
                 required: false
                 hint: Separate several talks with /
+              - label: Attending only
+                name: attending
+                widget: boolean
+                required: false
+                hint: Visiting as a participant, without a talk
               - label: Location
                 name: location
                 widget: string

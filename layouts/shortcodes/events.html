@@ -24,7 +24,7 @@
   <div class="event-date">{{ partial "event-date-label" $event.date }}</div>
   <div class="event-details">
     <strong>{{ with $event.url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $event.event }}</a>{{ else }}{{ $event.event }}{{ end }}</strong> <span class="event-badge">Now</span><br>
-    {{ $event.talk }}<br>
+    {{ if $event.attending }}<em>Attending only</em><br>{{ else }}{{ with $event.talk }}{{ . }}<br>{{ end }}{{ end }}
     <span class="meta"><a href="https://www.openstreetmap.org/search?query={{ $event.location | urlquery }}" target="_blank" rel="noopener">{{ $event.location }}</a> {{ partial "flag" $event.country }}</span>
     {{ if and $event.discount (not ($dates.end.Before $now)) }}
     <div class="event-discount-row">
