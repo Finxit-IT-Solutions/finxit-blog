@@ -8,7 +8,7 @@ For the second time this year, I did it: I cancelled my Claude Code subscription
 
 ## I'll Be Back
 
-When I hit the cancel button the first time, in June this year, it was because Claude was making many stupid mistakes and I had a particularly grumpy morning. At that time I evaluated Mistral Vibe and quickly came to the realisation that is unfortunately nowhere near - and I'm relatively humble in what I expect from LLMs. First because I tend to work with it very differently compared with a lot of others in our industry (e. g. I'm still not sold on spec-driven development) and I mostly run Sonnet anyway. So terminator style, I came back. And was we say in Austria: "[Aufgwärmt is nua a Gulasch guat](https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/gulasch.html)".
+When I hit the cancel button the first time, in June this year, it was because Claude was making many stupid mistakes and I had a particularly grumpy morning. At that time I evaluated Mistral Vibe and quickly came to the realisation that it is unfortunately nowhere near - and I'm relatively humble in what I expect from LLMs. First because I tend to work with it very differently compared with a lot of others in our industry (e. g. I'm still not sold on spec-driven development) and I mostly run Sonnet anyway. So terminator style, I came back. And was we say in Austria: "[Aufgwärmt is nua a Gulasch guat](https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/gulasch.html)".
 
 ## Computer Says No
 
