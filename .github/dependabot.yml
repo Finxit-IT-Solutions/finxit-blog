@@ -9,5 +9,10 @@ updates:
     directory: "/"
     schedule:
       # Check for updates to GitHub Actions every week
-      interval: "weekly"
+      interval: "daily"
 
+  # Hugo version used by the Pages workflow (see .github/hugo/Dockerfile)
+  - package-ecosystem: "docker"
+    directory: "/.github/hugo"
+    schedule:
+      interval: "daily"
