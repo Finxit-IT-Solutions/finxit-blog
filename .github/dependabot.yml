@@ -11,8 +11,9 @@ updates:
       # Check for updates to GitHub Actions every week
       interval: "daily"
 
-  # Hugo version used by the Pages workflow (see .github/hugo/Dockerfile)
+  # Hugo version used by the Pages workflow (see tools/hugo/Dockerfile)
+  # Must live outside .github/: Dependabot is not allowed to open docker PRs there
   - package-ecosystem: "docker"
-    directory: "/.github/hugo"
+    directory: "/tools/hugo"
     schedule:
       interval: "daily"

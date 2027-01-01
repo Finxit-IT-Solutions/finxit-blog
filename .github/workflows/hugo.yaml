@@ -37,12 +37,12 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      # The version is defined in .github/hugo/Dockerfile so Dependabot can bump it
+      # The version is defined in tools/hugo/Dockerfile so Dependabot can bump it
       - name: Read Hugo version
         run: |
-          version=$(sed -nE 's|^FROM ghcr\.io/gohugoio/hugo:v([0-9]+\.[0-9]+\.[0-9]+).*$|\1|p' .github/hugo/Dockerfile)
+          version=$(sed -nE 's|^FROM ghcr\.io/gohugoio/hugo:v([0-9]+\.[0-9]+\.[0-9]+).*$|\1|p' tools/hugo/Dockerfile)
           if [[ -z "$version" ]]; then
-            echo "::error::Could not read the Hugo version from .github/hugo/Dockerfile"
+            echo "::error::Could not read the Hugo version from tools/hugo/Dockerfile"
             exit 1
           fi
           echo "HUGO_VERSION=$version" >> "$GITHUB_ENV"
